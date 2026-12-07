@@ -1,0 +1,23 @@
+:root { color-scheme: light; }
+body { max-width: 850px; margin: 36px auto; padding: 0 20px; background: #fff; color: #212121; font: 17px/1.52 Georgia, "Times New Roman", serif; }
+header, section, footer { border-bottom: 1px solid #aaa; padding: 0 0 14px; margin: 0 0 20px; }
+footer { border: 0; }
+header p { margin: 0.4rem 0; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.17; margin: 0.55rem 0; }
+h2, h3 { line-height: 1.23; margin: 1rem 0 0.5rem; }
+p { margin: 0.65rem 0; }
+a { color: #003d82; text-decoration: underline; }
+a:visited { color: #582b6b; }
+li + li { margin-top: 0.4em; }
+code { font-size: 0.88em; overflow-wrap: anywhere; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 0.92rem; margin: 0.25rem 0; }
+.chart { width: 100%; max-width: 45rem; border-collapse: collapse; font-size: 0.92rem; }
+.chart th, .chart td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
+.chart th:first-child { width: 12rem; }
+.chart td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { display: inline-block; width: calc(var(--width) * 0.75); height: 0.72rem; background: #486785; vertical-align: baseline; }
+.formula { overflow-x: auto; background: #f6f6f3; padding: 8px; }
+.demos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.demos img { display: block; width: 100%; height: auto; border: 1px solid #aaa; }
+@media (max-width: 560px) { body { margin-top: 20px; } .demos { grid-template-columns: 1fr; } }

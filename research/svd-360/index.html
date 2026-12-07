@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-tuning Stable Video Diffusion for 360° panoramas | Pranav Athreya</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p><a href="../../">Pranav Athreya</a> / Research</p>
+  <h1>Fine-tuning Stable Video Diffusion for 360° panoramas</h1>
+  <p>Research note · WEB360 dataset audit and evaluation split</p>
+</header>
+<main>
+<section aria-labelledby="project">
+<h2 id="project">The project</h2>
+<p>I’m fine-tuning image-conditioned Stable Video Diffusion to animate 360° equirectangular panoramas. The model takes the first frame as input. In a panorama, the left and right edges are neighbors, so a successful clip should preserve scene structure and motion across that boundary. The smoke test exercises training, checkpoint resume, and generation at 256 × 128 over eight frames. The results below describe the dataset audit before model evaluation.</p>
+<p><a href="https://github.com/pranavathreya/SVD_Xtend">SVD_Xtend project</a></p>
+</section>
+<section aria-labelledby="dataset">
+<h2 id="dataset">WEB360 dataset audit and overlap</h2>
+<p>The 360DVD release contains 2,114 MP4 clips. Its CSV has a clip ID and caption for every video, while all source URL and page fields are blank. The paper reports that 1,904 clips were cut from more than 400 YouTube videos. Two excerpts can therefore come from the same source and still share no visible frames.</p>
+<p>I found <strong>four byte-identical pairs</strong> by hashing the MP4 files and <strong>70 additional visually similar pairs</strong> among files with different checksums. The 70 are candidate pairs, so one clip can appear in more than one pair. For this split I kept all candidate pairs together, including the weaker matches.</p>
+<figure>
+  <figcaption>Higher-resolution cross-check for the 70 visual candidates</figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">Median luminance correlation</th><th scope="col">Pairs</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Below 0.95</th><td><span class="bar" style="--width:14%" aria-hidden="true"></span> 7</td></tr>
+      <tr><th scope="row">0.95 to below 0.98</th><td><span class="bar" style="--width:26%" aria-hidden="true"></span> 13</td></tr>
+      <tr><th scope="row">0.98 and above</th><td><span class="bar" style="--width:100%" aria-hidden="true"></span> 50</td></tr>
+    </tbody>
+  </table>
+</figure>
+<p>Clips <code>100098</code> and <code>101232</code>, for example, matched across all 20 sampled frames and had a median luminance correlation of 0.9999.</p>
+<p><a href="https://github.com/Akaneqwq/360DVD#prepare-dataset">WEB360 release</a> · <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_360DVD_Controllable_Panorama_Video_Generation_with_360-Degree_Video_Diffusion_Model_CVPR_2024_paper.pdf">360DVD paper</a> · <a href="exact_duplicates.csv">Exact pairs CSV</a> · <a href="overlap_candidates.csv">Visual candidates CSV</a></p>
+<h3>How the comparison works</h3>
+<ol>
+  <li>Sample at 4 fps, yielding 42,458 frames. Downsample each frame to a 32 × 8 grayscale grid and encode horizontal and vertical intensity comparisons in a 256-bit difference hash. Compare 16 circular yaw shifts, spaced 22.5° apart.</li>
+  <li>Use matching 16-bit blocks to shortlist frames, then count differing bits. A frame match must differ in at most 16 of 256 bits. Require at least three matches in temporal order over at least 0.75 seconds, with approximately the same time offset and the same yaw shift.</li>
+  <li>For each candidate pair, resample the matched frames at 128 × 64, apply the yaw shift, compute Pearson correlation on corresponding luminance pixels, and report the median across matched samples.</li>
+</ol>
+<div class="formula" aria-label="Hash distance is the number of set bits in the exclusive OR of the shifted and reference hashes">
+<math display="block"><mrow><mi>d</mi><mo>(</mo><msub><mi>h</mi><mi>A</mi></msub><mo>,</mo><msub><mi>h</mi><mi>B</mi></msub><mo>;</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">popcount</mi><mo>(</mo><msub><mi>h</mi><mi>A</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo><mo>⊕</mo><msub><mi>h</mi><mi>B</mi></msub><mo>)</mo><mo>≤</mo><mn>16</mn></mrow></math>
+</div>
+<div class="demos">
+<figure><img src="yaw.gif" alt="Two strips show the same synthetic panorama motion, with a circular horizontal shift in the lower strip." width="480" height="200" loading="lazy"><figcaption>Circular yaw shift. The same content can cross the wrap boundary at different times.</figcaption></figure>
+<figure><img src="time.gif" alt="Two strips show the same synthetic motion with the lower strip starting later." width="480" height="200" loading="lazy"><figcaption>Time offset. An overlapping excerpt can start later in the same scene.</figcaption></figure>
+</div>
+<p>The animations are schematic examples. The visual search can miss matches after large appearance changes or at yaw shifts between the sampled angles. High correlation is evidence of shared visual content, with ambiguous cases left for manual review.</p>
+</section>
+<section aria-labelledby="split">
+<h2 id="split">A deterministic train, validation, and test split</h2>
+<p>Each clip is a node. Each exact duplicate or candidate overlap connects two nodes. I take the connected components, so if A links to B and B links to C, all three stay together. I hash each component’s sorted clip IDs with SHA-256 using the prefix <code>web360-split-v1/</code>.</p>
+<div class="formula" aria-label="The bucket is the floor of 100 times the unsigned 256-bit digest divided by two to the power of 256">
+<math display="block"><mrow><mi>b</mi><mo>=</mo><mo>⌊</mo><mfrac><mrow><mn>100</mn><mo>·</mo><mi>D</mi></mrow><msup><mn>2</mn><mn>256</mn></msup></mfrac><mo>⌋</mo><mo>,</mo><mspace width="1em"/><mi>D</mi><mo>=</mo><mi mathvariant="normal">int</mi><mo>(</mo><mi mathvariant="normal">SHA-256</mi><mo>(</mo><mi>group key</mi><mo>)</mo><mo>)</mo></mrow></math>
+</div>
+<p>Buckets 0–69 go to training, 70–84 to validation, and 85–99 to test. The expected proportions are 70/15/15 by group. The realized counts below cover 2,040 groups, of which 72 contain multiple clips.</p>
+<figure>
+  <figcaption>Realized split by clip count</figcaption>
+  <table class="chart">
+    <thead><tr><th scope="col">Split</th><th scope="col">Clips</th><th scope="col">Groups</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Training</th><td><span class="bar" style="--width:100%" aria-hidden="true"></span> 1,435</td><td>1,379</td></tr>
+      <tr><th scope="row">Validation</th><td><span class="bar" style="--width:23.6%" aria-hidden="true"></span> 339</td><td>330</td></tr>
+      <tr><th scope="row">Test</th><td><span class="bar" style="--width:23.7%" aria-hidden="true"></span> 340</td><td>331</td></tr>
+    </tbody>
+  </table>
+</figure>
+<p>Every reported pair stays within one split. Original-source separation remains unverified where WEB360 lacks parent IDs. Keep this manifest fixed for comparisons. If new links are discovered, version the manifest so earlier results remain reproducible.</p>
+<p><a href="split_manifest.csv">Download the split manifest</a> · <a href="split_web360.py">Download the split script</a></p>
+<p>To rebuild the manifest, unzip the official release into an audit directory, put the two pair CSVs beside its <code>WEB360/</code> directory, and run the following command.</p>
+<pre><code>python3 split_web360.py ./audit split_manifest.csv</code></pre>
+</section>
+</main>
+<footer><a href="../../">Back to homepage</a></footer>
+</body>
+</html>
