@@ -1,12 +1,12 @@
 :root { color-scheme: light; }
-body { max-width: 850px; margin: 36px auto; padding: 0 20px; background: #fff; color: #212121; font: 17px/1.52 Georgia, "Times New Roman", serif; }
+body { max-width: 850px; margin: 36px auto; padding: 0 20px; background: var(--paper); color: var(--ink); font: 17px/1.52 Georgia, "Times New Roman", serif; }
 header, section, footer { border-bottom: 1px solid #aaa; padding: 0 0 14px; margin: 0 0 20px; }
 footer { border: 0; }
 header p { margin: 0.4rem 0; }
 h1 { font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.17; margin: 0.55rem 0; }
 h2, h3 { line-height: 1.23; margin: 1rem 0 0.5rem; }
 p { margin: 0.65rem 0; }
-a { color: #003d82; text-decoration: underline; }
+a { text-decoration: underline; }
 a:visited { color: #582b6b; }
 li + li { margin-top: 0.4em; }
 code { font-size: 0.88em; overflow-wrap: anywhere; }

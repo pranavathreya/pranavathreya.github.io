@@ -1,0 +1,30 @@
+nav ul, .social-links, .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.2rem;
+}
+nav ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.logo { font-weight: bold; }
+.about-content, .projects-grid, .skills-container, .contact-content {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.about-content { grid-template-columns: minmax(0, 1fr) minmax(110px, 160px); }
+.about-image img { display: block; width: 100%; height: auto; }
+.contact-form { display: grid; gap: .6rem; align-self: start; }
+.contact-form input, .contact-form textarea, .contact-form button {
+    font: inherit;
+    padding: .35rem .55rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink);
+    background: #fff;
+}
+.contact-form textarea { min-height: 5rem; }
+.contact-form button { justify-self: start; cursor: pointer; }
+footer { font-size: .9rem; }
+@media (max-width: 600px) {
+    .about-content, .projects-grid, .skills-container, .contact-content { grid-template-columns: 1fr; }
+    .about-image img { max-width: 145px; }
+}
