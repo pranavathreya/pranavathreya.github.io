@@ -1,0 +1,12 @@
+{
+  "model": "stabilityai/stable-video-diffusion-img2vid",
+  "epochs": 3,
+  "windows_per_epoch": 1435,
+  "frames": 8,
+  "fps": 8,
+  "width": 512,
+  "height": 256,
+  "gradient_accumulation": 4,
+  "learning_rate": 1e-05,
+  "seed": 123
+}

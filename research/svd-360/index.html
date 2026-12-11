@@ -18,6 +18,14 @@
 <p>I’m fine-tuning image-conditioned Stable Video Diffusion to animate 360° equirectangular panoramas. The model takes the first frame as input. In a panorama, the left and right edges are neighbors, so a successful clip should preserve scene structure and motion across that boundary. The smoke test exercises training, checkpoint resume, and generation at 256 × 128 over eight frames. The results below describe the dataset audit before model evaluation.</p>
 <p><a href="https://github.com/pranavathreya/SVD_Xtend">SVD_Xtend project</a></p>
 </section>
+<section aria-labelledby="mac-results">
+<h2 id="mac-results">Mac training results</h2>
+<ul>
+<li><a href="mac-results/">Three-epoch temporal-transformer run</a> · Training setup, loss curves, and checkpoint comparisons</li>
+<li><a href="mac-results/extended/">Additional Metrics</a> · Paired 64-group validation, latitude-band FID, and motion diagnostics</li>
+<li><a href="mac-results/extended/wrap-padding/">Inference wrap-padding</a> · Paired metrics and animated seam comparisons</li>
+</ul>
+</section>
 <section aria-labelledby="dataset">
 <h2 id="dataset">WEB360 dataset audit and overlap</h2>
 <p>The 360DVD release contains 2,114 MP4 clips. Its CSV has a clip ID and caption for every video, while all source URL and page fields are blank. The paper reports that 1,904 clips were cut from more than 400 YouTube videos. Two excerpts can therefore come from the same source and still share no visible frames.</p>

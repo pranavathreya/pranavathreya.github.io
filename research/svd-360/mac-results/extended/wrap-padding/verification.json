@@ -1,0 +1,8 @@
+{
+  "clip": "101466",
+  "device": "mps:0",
+  "horizontal_wrap": true,
+  "vertical_zero_padding": true,
+  "restored_after_exception": true,
+  "off_on_off_matches_cached_rgb8": true
+}
