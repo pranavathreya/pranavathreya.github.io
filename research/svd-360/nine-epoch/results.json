@@ -1,0 +1,482 @@
+{
+  "run": {
+    "model": "stabilityai/stable-video-diffusion-img2vid@9cf024d5bfa8f56622af86c884f26a52f6676f2e",
+    "audit": "Frozen WEB360 grouped split",
+    "epochs": 9,
+    "windows_per_epoch": 1435,
+    "frames": 8,
+    "fps": 8,
+    "width": 512,
+    "height": 256,
+    "gradient_accumulation": 4,
+    "learning_rate": 1e-05,
+    "seed": 123
+  },
+  "training": {
+    "epoch-01": {
+      "training_seconds": 4632.338691872079,
+      "mean_training_loss": 0.12164809129716835,
+      "peak_mps_bytes": 28943761408,
+      "validation_seconds": 38.32962554204278,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-02": {
+      "training_seconds": 4542.885243165074,
+      "mean_training_loss": 0.12035488748877514,
+      "peak_mps_bytes": 31204704256,
+      "validation_seconds": 37.36103279097006,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-03": {
+      "training_seconds": 4527.890419875504,
+      "mean_training_loss": 0.11737873760224012,
+      "peak_mps_bytes": 31573803008,
+      "validation_seconds": 37.43488441617228,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-04": {
+      "training_seconds": 4503.85443137429,
+      "mean_training_loss": 0.1202353449895303,
+      "peak_mps_bytes": 29182836736,
+      "validation_seconds": 37.27124366699718,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-05": {
+      "training_seconds": 4472.435212297743,
+      "mean_training_loss": 0.12337239631013588,
+      "peak_mps_bytes": 28990111744,
+      "validation_seconds": 37.42816504201619,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-06": {
+      "training_seconds": 4513.590629552753,
+      "mean_training_loss": 0.12064056669715598,
+      "peak_mps_bytes": 28604235776,
+      "validation_seconds": 37.32356441699085,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-07": {
+      "training_seconds": 4497.980121464207,
+      "mean_training_loss": 0.12753169962078437,
+      "peak_mps_bytes": 28889448448,
+      "validation_seconds": 37.38210479199188,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-08": {
+      "training_seconds": 4504.5361435417435,
+      "mean_training_loss": 0.13287324681618487,
+      "peak_mps_bytes": 28486795264,
+      "validation_seconds": 37.312753832986346,
+      "windows": 1435,
+      "updates": 359
+    },
+    "epoch-09": {
+      "training_seconds": 4505.9367370001855,
+      "mean_training_loss": 0.1404199202768894,
+      "peak_mps_bytes": 29409542144,
+      "validation_seconds": 37.68768900001305,
+      "windows": 1435,
+      "updates": 359
+    }
+  },
+  "summary": {
+    "reference": {
+      "denoising_loss": null,
+      "excess_seam_l1": 0.0044008707627654076,
+      "temporal_frame_l1": 0.01805772725492716
+    },
+    "static": {
+      "denoising_loss": null,
+      "excess_seam_l1": 0.004995730239897966,
+      "temporal_frame_l1": 0.0
+    },
+    "pretrained": {
+      "denoising_loss": 0.15747555159032345,
+      "excess_seam_l1": 0.1904006488621235,
+      "temporal_frame_l1": 0.14643142744898796
+    },
+    "pilot": {
+      "denoising_loss": 0.1162718404084444,
+      "excess_seam_l1": 0.0671114050783217,
+      "temporal_frame_l1": 0.04141793865710497
+    },
+    "epoch-01": {
+      "denoising_loss": 0.10856001637876034,
+      "excess_seam_l1": 0.017168812220916152,
+      "temporal_frame_l1": 0.01205498812487349
+    },
+    "epoch-02": {
+      "denoising_loss": 0.11004346795380116,
+      "excess_seam_l1": 0.021355834789574146,
+      "temporal_frame_l1": 0.012570353341288865
+    },
+    "epoch-03": {
+      "denoising_loss": 0.11143887229263783,
+      "excess_seam_l1": 0.017008924740366638,
+      "temporal_frame_l1": 0.011881367478054017
+    },
+    "epoch-04": {
+      "denoising_loss": 0.1103378739207983,
+      "excess_seam_l1": 0.017063614446669817,
+      "temporal_frame_l1": 0.012127567315474153
+    },
+    "epoch-05": {
+      "denoising_loss": 0.11043328605592251,
+      "excess_seam_l1": 0.023957949597388506,
+      "temporal_frame_l1": 0.0145661651622504
+    },
+    "epoch-06": {
+      "denoising_loss": 0.11235371977090836,
+      "excess_seam_l1": 0.016954669263213873,
+      "temporal_frame_l1": 0.012476373347453773
+    },
+    "epoch-07": {
+      "denoising_loss": 0.11752752400934696,
+      "excess_seam_l1": 0.018413439858704805,
+      "temporal_frame_l1": 0.013892118353396654
+    },
+    "epoch-08": {
+      "denoising_loss": 0.12222907692193985,
+      "excess_seam_l1": 0.02299736673012376,
+      "temporal_frame_l1": 0.017158133792690933
+    },
+    "epoch-09": {
+      "denoising_loss": 0.13060803525149822,
+      "excess_seam_l1": 0.023223329335451126,
+      "temporal_frame_l1": 0.01859995350241661
+    }
+  },
+  "validation": {
+    "epoch-01": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.1493801772594452,
+        "101798": 0.08083564788103104,
+        "100379": 0.11015830188989639,
+        "100165": 0.09386593848466873
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.022248389199376106,
+          "temporal_frame_l1": 0.01262335292994976
+        },
+        "101798": {
+          "excess_seam_l1": 0.007968948222696781,
+          "temporal_frame_l1": 0.0035809583496302366
+        },
+        "100379": {
+          "excess_seam_l1": 0.011435158550739288,
+          "temporal_frame_l1": 0.008759179152548313
+        },
+        "100165": {
+          "excess_seam_l1": 0.027022752910852432,
+          "temporal_frame_l1": 0.023256462067365646
+        }
+      },
+      "denoising_loss_seconds": 5.950235582888126,
+      "generation_seconds": 32.37938883295283,
+      "total_seconds": 38.32962554204278,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-02": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.15559124946594238,
+        "101798": 0.08149389922618866,
+        "100379": 0.1092764213681221,
+        "100165": 0.09381230175495148
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.025207342579960823,
+          "temporal_frame_l1": 0.012230753898620605
+        },
+        "101798": {
+          "excess_seam_l1": 0.007236962206661701,
+          "temporal_frame_l1": 0.0034187864512205124
+        },
+        "100379": {
+          "excess_seam_l1": 0.010925577022135258,
+          "temporal_frame_l1": 0.005870173219591379
+        },
+        "100165": {
+          "excess_seam_l1": 0.0420534573495388,
+          "temporal_frame_l1": 0.02876169979572296
+        }
+      },
+      "denoising_loss_seconds": 5.885425208136439,
+      "generation_seconds": 31.47560637514107,
+      "total_seconds": 37.36103279097006,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-03": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.1555357128381729,
+        "101798": 0.08202757686376572,
+        "100379": 0.1133243665099144,
+        "100165": 0.09486783295869827
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.02526181936264038,
+          "temporal_frame_l1": 0.011847980320453644
+        },
+        "101798": {
+          "excess_seam_l1": 0.006528075318783522,
+          "temporal_frame_l1": 0.003421001834794879
+        },
+        "100379": {
+          "excess_seam_l1": 0.010568764060735703,
+          "temporal_frame_l1": 0.005757313221693039
+        },
+        "100165": {
+          "excess_seam_l1": 0.025677040219306946,
+          "temporal_frame_l1": 0.026499174535274506
+        }
+      },
+      "denoising_loss_seconds": 5.885810415958986,
+      "generation_seconds": 31.54907333292067,
+      "total_seconds": 37.43488441617228,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-04": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.14867211878299713,
+        "101798": 0.08334468305110931,
+        "100379": 0.11450523883104324,
+        "100165": 0.09482945501804352
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.024942968040704727,
+          "temporal_frame_l1": 0.012295132502913475
+        },
+        "101798": {
+          "excess_seam_l1": 0.006793202832341194,
+          "temporal_frame_l1": 0.003681848756968975
+        },
+        "100379": {
+          "excess_seam_l1": 0.01727839931845665,
+          "temporal_frame_l1": 0.009824680164456367
+        },
+        "100165": {
+          "excess_seam_l1": 0.019239887595176697,
+          "temporal_frame_l1": 0.022708607837557793
+        }
+      },
+      "denoising_loss_seconds": 5.846962709008949,
+      "generation_seconds": 31.42427987497649,
+      "total_seconds": 37.27124366699718,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-05": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.14406217634677887,
+        "101798": 0.08342400193214417,
+        "100379": 0.11759404838085175,
+        "100165": 0.09665291756391525
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.026332730427384377,
+          "temporal_frame_l1": 0.015240132808685303
+        },
+        "101798": {
+          "excess_seam_l1": 0.008780928328633308,
+          "temporal_frame_l1": 0.004162757657468319
+        },
+        "100379": {
+          "excess_seam_l1": 0.02573871798813343,
+          "temporal_frame_l1": 0.0120773296803236
+        },
+        "100165": {
+          "excess_seam_l1": 0.03497942164540291,
+          "temporal_frame_l1": 0.026784440502524376
+        }
+      },
+      "denoising_loss_seconds": 5.839062125014607,
+      "generation_seconds": 31.58910187499714,
+      "total_seconds": 37.42816504201619,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-06": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.14671790599822998,
+        "101798": 0.08366865664720535,
+        "100379": 0.12124066799879074,
+        "100165": 0.09778764843940735
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.025718986988067627,
+          "temporal_frame_l1": 0.01638869382441044
+        },
+        "101798": {
+          "excess_seam_l1": 0.008815227076411247,
+          "temporal_frame_l1": 0.004181035328656435
+        },
+        "100379": {
+          "excess_seam_l1": 0.013396088033914566,
+          "temporal_frame_l1": 0.007107832469046116
+        },
+        "100165": {
+          "excess_seam_l1": 0.01988837495446205,
+          "temporal_frame_l1": 0.022227931767702103
+        }
+      },
+      "denoising_loss_seconds": 5.823450750001939,
+      "generation_seconds": 31.500112832989544,
+      "total_seconds": 37.32356441699085,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-07": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.15824390947818756,
+        "101798": 0.08764161914587021,
+        "100379": 0.12300582230091095,
+        "100165": 0.10121874511241913
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.023341424763202667,
+          "temporal_frame_l1": 0.016752878203988075
+        },
+        "101798": {
+          "excess_seam_l1": 0.010965278372168541,
+          "temporal_frame_l1": 0.004643426276743412
+        },
+        "100379": {
+          "excess_seam_l1": 0.016359958797693253,
+          "temporal_frame_l1": 0.009775263257324696
+        },
+        "100165": {
+          "excess_seam_l1": 0.02298709750175476,
+          "temporal_frame_l1": 0.024396905675530434
+        }
+      },
+      "denoising_loss_seconds": 5.83222112499061,
+      "generation_seconds": 31.549883125000633,
+      "total_seconds": 37.38210479199188,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-08": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.16614262759685516,
+        "101798": 0.08904316276311874,
+        "100379": 0.1266540139913559,
+        "100165": 0.1070765033364296
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.027323132380843163,
+          "temporal_frame_l1": 0.023912588134407997
+        },
+        "101798": {
+          "excess_seam_l1": 0.0115780308842659,
+          "temporal_frame_l1": 0.007399984169751406
+        },
+        "100379": {
+          "excess_seam_l1": 0.017781469970941544,
+          "temporal_frame_l1": 0.010825647972524166
+        },
+        "100165": {
+          "excess_seam_l1": 0.03530683368444443,
+          "temporal_frame_l1": 0.026494314894080162
+        }
+      },
+      "denoising_loss_seconds": 5.851846167002805,
+      "generation_seconds": 31.460907208995195,
+      "total_seconds": 37.312753832986346,
+      "denoising_steps_per_clip": 16
+    },
+    "epoch-09": {
+      "clips": [
+        "101466",
+        "101798",
+        "100379",
+        "100165"
+      ],
+      "losses": {
+        "101466": 0.16936340928077698,
+        "101798": 0.09499742835760117,
+        "100379": 0.14231336116790771,
+        "100165": 0.11575794219970703
+      },
+      "generation_scores": {
+        "101466": {
+          "excess_seam_l1": 0.029447713866829872,
+          "temporal_frame_l1": 0.027042970061302185
+        },
+        "101798": {
+          "excess_seam_l1": 0.012836650013923645,
+          "temporal_frame_l1": 0.008880036883056164
+        },
+        "100379": {
+          "excess_seam_l1": 0.01923067681491375,
+          "temporal_frame_l1": 0.012556669302284718
+        },
+        "100165": {
+          "excess_seam_l1": 0.03137827664613724,
+          "temporal_frame_l1": 0.025920137763023376
+        }
+      },
+      "denoising_loss_seconds": 5.895670124999015,
+      "generation_seconds": 31.7920180420042,
+      "total_seconds": 37.68768900001305,
+      "denoising_steps_per_clip": 16
+    }
+  }
+}
